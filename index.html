@@ -4,7 +4,7 @@
 <title>CHESS QUIZ</title>
   <style>
 body {
-background-image: url("chessbg.jpg");
+background-image: url("");
     background-size: cover;
     background-position: center center;
     background-attachment: fixed;
@@ -15,7 +15,7 @@ background-image: url("chessbg.jpg");
     padding: 10px;
     border-radius: 12px;
     margin-bottom: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3) 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     color: black;
 }
 .quiz-box2 {
@@ -143,7 +143,14 @@ let correctAnswer = answers[q];
 let allChoices = document.querySelectorAll(`input[name="${q}"]`);
 
 allChoices.forEach(choice => {
-choice.parentElement.style.color="black";
+let label = choice.parentElement;
+
+if (label.closest('.quiz-box2')) {
+        label.style.color = "white";  // black box = white text
+      } else {
+        label.style.color = "black";  // white box = black text
+      }
+      label.style.fontWeight = "normal";
 
 if(selected)
 
@@ -164,7 +171,12 @@ document.getElementById("reset").addEventListener("click", () => {
 document.querySelectorAll(`input[type="radio"]`).forEach(radio =>  { radio.checked = false;
 });
 
-document.querySelectorAll(`label`).forEach(label => {
+document.querySelectorAll(`.quiz-box2 label`).forEach(label => {
+label.style.color = "white";
+label.style.fontWeight = "normal";
+});
+
+document.querySelectorAll(`.quiz-box label`).forEach(label => {
 label.style.color = "black";
 label.style.fontWeight = "normal";
 });
